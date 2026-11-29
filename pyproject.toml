@@ -19,6 +19,7 @@ dependencies = [
     "pyperclip",
     "termcolor",
     "ruff",
+    "pytest",
 ]
 
 [project.scripts]
