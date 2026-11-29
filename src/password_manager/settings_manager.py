@@ -1,5 +1,3 @@
-#!/usr/bin/python3
-# -*- coding: utf-8 -*-
 """
 SettingsManager handles the settings for all domains.
 """
@@ -7,14 +5,13 @@ SettingsManager handles the settings for all domains.
 import json
 import struct
 from datetime import datetime
-from setting import Setting
+
 from crypter import Crypter
 from packer import Packer
-from base64 import b64decode, b64encode
-from key_generation_key_manager import KeyGenerationKeyManager
+from setting import Setting
 
 
-class SettingsManager(object):
+class SettingsManager:
     def __init__(self, preference_manager):
         self.preference_manager = preference_manager
         self.settings = []
@@ -58,7 +55,7 @@ class SettingsManager(object):
         if len(saved_settings) < settings_len:
             raise ValueError("The decrypted settings are too short to be " +
                 "decompressed.")
-        for domain_name in saved_settings.keys():
+        for domain_name in saved_settings:
             data_set = saved_settings[domain_name]
             found = False
             i = 0

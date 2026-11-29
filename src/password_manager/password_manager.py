@@ -1,21 +1,15 @@
-#!/usr/bin/python3
-# -*- coding: utf-8 -*-
 """
 Main file for PasswordManager.
 """
 
+from datetime import datetime
+
+import pyperclip
 from password_generator import PasswordGenerator
 from preference_manager import PreferenceManager
-from key_generation_key_manager import KeyGenerationKeyManager
 from settings_manager import SettingsManager
-from auto_completer import AutoCompleter
-from datetime import datetime
-import argparse
-import getpass
-import readline
-import sys
-import pyperclip
 from termcolor import colored
+
 
 def create_settings_manager(key_generation_key_manager, master_password):
     """
@@ -29,9 +23,9 @@ def create_settings_manager(key_generation_key_manager, master_password):
         preference_manager.get_key_generation_key_block(),
         password = master_password.encode("utf-8"),
         salt = preference_manager.get_salt())
-    return SettingsManager(preference_manager), preference_manager
+    return SettingsManager(preference_manager)
 
-def has_setting(domain):
+def has_setting(domain, settings_manager):
     """
     Returns the domain name and True if settings for the domain are stored.
     

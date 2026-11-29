@@ -1,16 +1,15 @@
-#!/usr/bin/python3
-# -*- coding: utf-8 -*-
 """
 Crypter handles the encryption and the decryption with AES in CBC mode with
 PKCS7 padding and the creation of keys, initialization vectors, and salts.
 """
 
-from Crypto.Cipher import AES
-from hashlib import pbkdf2_hmac
 import os
+from hashlib import pbkdf2_hmac
+
+from Crypto.Cipher import AES
 
 
-class Crypter(object):
+class Crypter:
     def __init__(self, key_initialization_vector):
         if len(key_initialization_vector) == 48:
             self.key = key_initialization_vector[:32]

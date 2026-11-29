@@ -1,16 +1,15 @@
-#!/usr/bin/python3
-# -*- coding: utf-8 -*-
 """
 KeyGenerationKeyManager handles key generation keys.
 """
 
-from preference_manager import PreferenceManager
-from crypter import Crypter
-from binascii import hexlify
 import os
+from binascii import hexlify
+
+from crypter import Crypter
+from preference_manager import PreferenceManager
 
 
-class KeyGenerationKeyManager(object):
+class KeyGenerationKeyManager:
     """
     New key generation key managers are uninitialized and either need a new key
     generation key or get one by decrypting an existing one.

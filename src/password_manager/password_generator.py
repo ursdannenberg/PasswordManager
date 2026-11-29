@@ -1,14 +1,12 @@
-#!/usr/bin/python3
-# -*- coding: utf-8 -*-
 """
 PasswordGenerator generates passwords from the master password and the domain
 name.
 """
 
-from crypter import Crypter
 from hashlib import pbkdf2_hmac
 
-class PasswordGenerator(object):
+
+class PasswordGenerator:
     """
     Salt defaults to a randomly generated salt, iteration count to 4096.
 
@@ -22,7 +20,7 @@ class PasswordGenerator(object):
     :type iterations: int
     """
     def __init__(self, domain, key_generation_key,
-        salt = Crypter.create_salt(), iterations = 4096):
+        salt, iterations = 4096):
         start_value = b""
         for value in domain.encode("utf-8"):
             start_value += bytes([value])

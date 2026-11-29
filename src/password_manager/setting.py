@@ -1,17 +1,15 @@
-#!/usr/bin/python3
-# -*- coding: utf-8 -*-
 """
 Setting handles the settings for a domain.
 """
 
-from crypter import Crypter
-from datetime import datetime
+import binascii
 import getpass
 import string
-import re
-import binascii
-from base64 import b64encode, b64decode
+from base64 import b64decode, b64encode
+from datetime import datetime
 from random import shuffle
+
+from crypter import Crypter
 
 DEFAULT_LOWER_CASE_CHARACTERS = string.ascii_lowercase
 DEFAULT_UPPER_CASE_CHARACTERS = string.ascii_uppercase
@@ -19,7 +17,7 @@ DEFAULT_DIGITS = string.digits
 DEFAULT_EXTRA_CHARACTERS = '#!"§$%&/()[]{}=-_+*<>;:.'
 
 
-class Setting(object):
+class Setting:
     def __init__(self, domain):
         self.domain = domain
         self.username = None
@@ -359,8 +357,7 @@ class Setting(object):
                 "%Y-%m-%dT%H:%M:%S")
         except ValueError:
             print("This creation date has a wrong format: " + creation_date)
-        if self.modification_date < self.creation_date:
-            self.modification_date = self.creation_date
+        self.modification_date = max(self.modification_date, self.creation_date)
 
     def get_m_date(self):
         """
@@ -396,8 +393,7 @@ class Setting(object):
                     modification_date)
         else:
             self.modification_date = datetime.now()
-        if self.modification_date < self.creation_date:
-            self.creation_date = self.modification_date
+        self.creation_date = min(self.creation_date, self.modification_date)
 
     def get_notes(self):
         """
@@ -574,7 +570,7 @@ class Setting(object):
         :type complexity: int
         """
         if not 1 <= complexity <= 8:
-            ValueError("The complexity must be an integer in the range 1 to 8.")
+            raise ValueError("The complexity must be an integer in the range 1 to 8.")
         if complexity == 1:
             self.calculate_template(False, False, True, False)
         elif complexity == 2:

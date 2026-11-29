@@ -3,9 +3,14 @@ import getpass
 import readline
 import sys
 
-from password_manager.key_generation_key_manager import KeyGenerationKeyManager
-from password_manager.password_manager import create_settings_manager, has_setting, get_password, setting_menu
 from password_manager.auto_completer import AutoCompleter
+from password_manager.key_generation_key_manager import KeyGenerationKeyManager
+from password_manager.password_manager import (
+    create_settings_manager,
+    get_password,
+    has_setting,
+    setting_menu,
+)
 
 
 def main() -> None:
@@ -17,8 +22,7 @@ def main() -> None:
     args = parser.parse_args()
     master_password = getpass.getpass(prompt="Master password: ")
     key_generation_key_manager = KeyGenerationKeyManager()
-    settings_manager, preference_manager = \
-        create_settings_manager(key_generation_key_manager, master_password)
+    settings_manager = create_settings_manager(key_generation_key_manager, master_password)
     # key_generation_key_exists = len(
     #     preference_manager.get_key_generation_key_block()) == 112
     try:
@@ -37,7 +41,7 @@ def main() -> None:
         domain = input("Enter a domain name or press Enter to quit: ")
         if domain == "":
             sys.exit(1)
-        domain, setting_found = has_setting(domain)
+        domain, setting_found = has_setting(domain, settings_manager)
         if args.quiet:
             if setting_found:
                 setting = settings_manager.get_setting(domain)

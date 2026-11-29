@@ -1,5 +1,3 @@
-#!/usr/bin/python3
-# -*- coding: utf-8 -*-
 """
 PreferenceManager handles the access to the settings file.
 """
@@ -8,7 +6,7 @@ import os
 PASSWORD_SETTINGS_FILE = os.path.expanduser("~/.passwords")
 
 
-class PreferenceManager(object):
+class PreferenceManager:
     def __init__(self, settings_file = PASSWORD_SETTINGS_FILE):
         """
         :param settings_file: Filename of the settings file.

@@ -1,14 +1,12 @@
-#!/usr/bin/python3
-# -*- coding: utf-8 -*-
 """
 Packer compresses and decompresses using the DEFLATE algorithm.
 """
 
-import zlib
 import struct
+import zlib
 
 
-class Packer(object):
+class Packer:
     """
     You do not need to create instances of this class because compress and
     decompress are both static methods.

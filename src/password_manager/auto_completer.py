@@ -1,10 +1,8 @@
-#!/usr/bin/python3
-# -*- coding: utf-8 -*-
 """
 AutoCompleter handles autocompletion based on the list of domain names.
 """
 
-class AutoCompleter(object):
+class AutoCompleter:
     
     def __init__(self, options):
         self.options = sorted(options)
